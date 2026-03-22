@@ -1,12 +1,13 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { QueryKeys } from 'shared/constants';
-import { queryClient } from 'shared/lib';
 
 import { updateTodo } from '../api';
 import { IUpdateTodo } from '../types';
 
 export const useUpdateTodo = () => {
+  const queryClient = useQueryClient();
+
   return useMutation({
     onSuccess(data) {
       console.log(data);

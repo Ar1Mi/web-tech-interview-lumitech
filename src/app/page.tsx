@@ -1,33 +1,32 @@
 import { Suspense } from 'react';
-
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { getTodos, IGetTodosParams } from 'entities';
 
-import { CreateTodoForm, TodosList } from 'features';
+import { TodoApp } from 'features/todos/ui/todo-app';
 import { QueryKeys } from 'shared/constants';
-import { queryClient } from 'shared/lib';
+import { makeQueryClient } from 'shared/lib';
 
 const params: IGetTodosParams = {
   _page: 1,
   _limit: 10,
 };
 
+export const dynamic = 'force-dynamic';
+
 const HomePage = async () => {
+  const queryClient = makeQueryClient();
+
   await queryClient.prefetchQuery({
     queryKey: [QueryKeys.GET_TODOS, params],
     queryFn: () => getTodos(params),
   });
 
   return (
-    <main className="p-2">
-      <HydrationBoundary state={dehydrate(queryClient)}>
-        <Suspense>
-          <TodosList />
-        </Suspense>
-      </HydrationBoundary>
-      <hr className="my-5" />
-      <CreateTodoForm />
-    </main>
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <Suspense fallback={<div className="min-h-screen bg-[#0a0a0f]" />}>
+        <TodoApp />
+      </Suspense>
+    </HydrationBoundary>
   );
 };
 

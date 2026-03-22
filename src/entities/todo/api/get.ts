@@ -10,27 +10,22 @@ export const getTodo = async (
     signal,
   });
 
-  return response.data;
+  return response.data.data.todo;
 };
 
 export const getTodos = async (
   params: IGetTodosParams,
   signal?: AbortSignal,
 ): Promise<{ todos: ITodo[]; nextPage: number | null }> => {
-  const response = await api.get('/todos', {
-    signal,
-    params,
-  });
+  try {
+    const response = await api.get('/todos', {
+      signal,
+      // Our local backend doesn't support pagination currently, so it just returns all tasks.
+    });
 
-  // eslint-disable-next-line no-underscore-dangle
-  const nextPage = params._page + 1;
-  const nextPageData = await api.get('/todos', {
-    signal,
-    params: {
-      ...params,
-      _page: nextPage,
-    },
-  });
-
-  return { todos: response.data, nextPage: nextPageData ? nextPage : null };
+    return { todos: response.data.data.todos, nextPage: null };
+  } catch (error) {
+    console.error("DEBUG FETCH ERROR:", error);
+    throw error;
+  }
 };
