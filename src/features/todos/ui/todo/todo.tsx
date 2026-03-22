@@ -1,9 +1,12 @@
 'use client';
 
+/* eslint-disable no-magic-numbers */
 import { FC } from 'react';
+
+import { ITodo, useDeleteTodo, useUpdateTodo } from 'entities';
 import { motion } from 'framer-motion';
 import { Check, Trash2 } from 'lucide-react';
-import { ITodo, useUpdateTodo, useDeleteTodo } from 'entities';
+
 import { cn } from 'shared/lib';
 
 interface IProps {
@@ -16,13 +19,13 @@ interface IProps {
 
 const itemVariants = {
   initial: { opacity: 0, x: -40 },
-  animate: (i: number) => ({
+  animate: (index: number) => ({
     opacity: 1,
     x: 0,
     transition: {
       duration: 0.5,
       ease: [0.16, 1, 0.3, 1] as const,
-      delay: i * 0.06,
+      delay: index * 0.06,
     },
   }),
 };
@@ -33,17 +36,16 @@ const textVariants = {
     filter: 'blur(8px)',
     clipPath: 'inset(0 100% 0 0)',
   },
-  animate: (i: number) => ({
+  animate: (index: number) => ({
     opacity: 1,
     filter: 'blur(0px)',
     clipPath: 'inset(0 0% 0 0)',
     transition: {
       duration: 0.6,
       ease: [0.16, 1, 0.3, 1] as const,
-      delay: i * 0.06 + 0.15,
+      delay: index * 0.06 + 0.15,
     },
   }),
-
 };
 
 /* ── component ───────────────────────────────────────── */
@@ -61,9 +63,13 @@ export const Todo: FC<IProps> = ({ todo, index = 0, onDelete }) => {
     switch (todo.priority) {
       case 'HIGH':
         return 'bg-red-400 shadow-[0_0_6px_rgba(248,113,113,0.8)]';
+
       case 'MEDIUM':
         return 'bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.8)]';
+
       case 'LOW':
+        break;
+
       default:
         return 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]';
     }
@@ -78,7 +84,7 @@ export const Todo: FC<IProps> = ({ todo, index = 0, onDelete }) => {
       custom={index}
       className={cn(
         'group flex items-center justify-between gap-4 border-b border-violet-500/10 px-4 py-4 transition-colors duration-300 last:border-0 hover:bg-violet-500/5',
-        isPending && 'cursor-progress opacity-70'
+        isPending && 'cursor-progress opacity-70',
       )}
     >
       <div className="flex flex-1 items-center gap-4">
@@ -87,16 +93,19 @@ export const Todo: FC<IProps> = ({ todo, index = 0, onDelete }) => {
 
         {/* Custom Checkbox */}
         <button
+          type="button"
           onClick={handleToggleCompletion}
           disabled={isPending}
           className={cn(
             'flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md border transition-all duration-300',
             todo.completed
               ? 'border-transparent bg-gradient-to-br from-violet-600 to-indigo-600 shadow-[0_0_10px_rgba(124,58,237,0.4)]'
-              : 'border-violet-500/40 bg-transparent hover:border-violet-400'
+              : 'border-violet-500/40 bg-transparent hover:border-violet-400',
           )}
         >
-          {todo.completed && <Check size={12} className="text-white" strokeWidth={3} />}
+          {todo.completed && (
+            <Check size={12} className="text-white" strokeWidth={3} />
+          )}
         </button>
 
         {/* Task Title — animated text reveal with blur */}
@@ -107,7 +116,7 @@ export const Todo: FC<IProps> = ({ todo, index = 0, onDelete }) => {
           custom={index}
           className={cn(
             'flex-1 text-[0.875rem]',
-            todo.completed ? 'text-white/25 line-through' : 'text-white/85'
+            todo.completed ? 'text-white/25 line-through' : 'text-white/85',
           )}
         >
           {todo.title}
@@ -124,6 +133,8 @@ export const Todo: FC<IProps> = ({ todo, index = 0, onDelete }) => {
 
         {/* Delete Button (hover only) */}
         <button
+          type="button"
+          aria-label="Delete"
           onClick={() => {
             deleteTodo(todo.id);
             onDelete?.(todo.id);

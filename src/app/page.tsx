@@ -1,7 +1,9 @@
 import { Suspense } from 'react';
+
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { getTodos, IGetTodosParams } from 'entities';
 
+// eslint-disable-next-line no-restricted-imports
 import { TodoApp } from 'features/todos/ui/todo-app';
 import { QueryKeys } from 'shared/constants';
 import { makeQueryClient } from 'shared/lib';

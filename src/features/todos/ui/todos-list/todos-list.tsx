@@ -1,19 +1,25 @@
 'use client';
 
+/* eslint-disable no-magic-numbers */
 import { FC } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useGetTodos } from 'entities';
 
-import { Todo } from '../todo';
-import { StatusFilter, CategoryFilter } from '../filter-bar';
+import { useGetTodos } from 'entities';
+// eslint-disable-next-line no-restricted-imports
 import { ITodo } from 'entities/todo/types/responses';
+import { AnimatePresence, motion } from 'framer-motion';
+
+import { CategoryFilter, StatusFilter } from '../filter-bar';
+import { Todo } from '../todo';
 
 interface TodosListProps {
   statusFilter: StatusFilter;
   categoryFilter: CategoryFilter;
 }
 
-export const TodosList: FC<TodosListProps> = ({ statusFilter, categoryFilter }) => {
+export const TodosList: FC<TodosListProps> = ({
+  statusFilter,
+  categoryFilter,
+}) => {
   const { data, isLoading, isError } = useGetTodos({
     _page: 1,
     _limit: 10,
@@ -36,9 +42,16 @@ export const TodosList: FC<TodosListProps> = ({ statusFilter, categoryFilter }) 
   }
 
   const filteredTodos = data.todos.filter((todo: ITodo) => {
-    if (statusFilter === 'Active' && todo.completed) return false;
-    if (statusFilter === 'Completed' && !todo.completed) return false;
-    if (categoryFilter !== 'All' && todo.category !== categoryFilter) return false;
+    if (statusFilter === 'Active' && todo.completed) {
+      return false;
+    }
+    if (statusFilter === 'Completed' && !todo.completed) {
+      return false;
+    }
+    if (categoryFilter !== 'All' && todo.category !== categoryFilter) {
+      return false;
+    }
+
     return true;
   });
 
@@ -46,7 +59,7 @@ export const TodosList: FC<TodosListProps> = ({ statusFilter, categoryFilter }) 
     <motion.div
       layout
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="overflow-hidden rounded-2xl border border-violet-500/20 bg-white/5 pt-2 pb-2 shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-[20px]"
+      className="overflow-hidden rounded-2xl border border-violet-500/20 bg-white/5 pb-2 pt-2 shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-[20px]"
     >
       <ul className="flex flex-col">
         {filteredTodos.map((todo: ITodo, index: number) => (

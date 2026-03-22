@@ -25,7 +25,7 @@ export const getTodos = async (
 
     return { todos: response.data.data.todos, nextPage: null };
   } catch (error) {
-    console.error("DEBUG FETCH ERROR:", error);
+    console.error('DEBUG FETCH ERROR:', error);
     throw error;
   }
 };

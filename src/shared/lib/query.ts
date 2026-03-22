@@ -5,7 +5,6 @@ import {
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
-const HOUR = 60 * MINUTE;
 
 export const makeQueryClient = () => {
   return new QueryClient({
@@ -16,7 +15,8 @@ export const makeQueryClient = () => {
       },
       dehydrate: {
         shouldDehydrateQuery: query =>
-          defaultShouldDehydrateQuery(query) || query.state?.status === 'pending',
+          defaultShouldDehydrateQuery(query) ||
+          query.state?.status === 'pending',
       },
     },
   });
